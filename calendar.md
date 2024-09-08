@@ -24,10 +24,11 @@
 - Organizing and testing backend software.
 
 ## W4 - 2023-09-30
-- The architecture of the Web, the HTTP protocol, and HTTP APIs. 
+- The architecture of the Web, the HTTP protocol, and HTTP APIs.
+- Representation design and the use of hypermedia.
 
 ## W5 - 2023-10-07
-- Representation design and the use of hypermedia.
+- Bidirectional protocols - SSE and WebSockets.
 
 ## W6 - 2023-10-14
 - Project development.
@@ -48,13 +49,13 @@
 - Designing applications using the ReactJS library.
 
 ## W11 - 2023-11-18
-- Bidirectional protocols - SSE and WebSockets.
-
-## W12 - 2023-11-25
 - The nginx reverse proxy and web application deployment.
 
-## W13 - 2023-12-02
+## W12 - 2023-11-25
 - Project development.
+
+## W13 - 2023-12-02
+- Project presentations and evaluations.
 
 ## W14 - 2023-12-09
 - Project presentations and evaluations.
