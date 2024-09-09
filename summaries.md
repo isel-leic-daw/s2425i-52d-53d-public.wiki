@@ -27,7 +27,7 @@
 * Analyze dependencies
 * Build the project and run the `jar`
 * Comparing Spring Controllers `!=` Express Routes
-* Annotation `@RestController` and annotation `GetMapping`
+* Annotation `@RestController` and annotation `@GetMapping`
 * Testing with the browser and in terminal with `curl`
 * Analyzing the `Content-Type` response header and `Accept` request header
 * [Content negotiation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Content_negotiation)
