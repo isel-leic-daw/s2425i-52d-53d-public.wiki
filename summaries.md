@@ -25,7 +25,9 @@
 * Review Gradle Wrapper
 * Review build.gradle.kts
 * Analyze dependencies
-* Build the project and run the `jar`
+* [Development Environment and Practices](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/00-02-development-environment-and-practices.adoc)
+***
+* Build the Spring project and run the `jar`
 * Comparing Spring Controllers `!=` Express Routes
 * Annotation `@RestController` and annotation `@GetMapping`
 * Testing with the browser and in terminal with `curl`
