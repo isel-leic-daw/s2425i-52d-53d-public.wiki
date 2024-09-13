@@ -63,8 +63,9 @@
 * Classpath scanning and managed components - `@Component`
 * **Bean** - "_an object that is instantiated, assembled, and managed by a **Spring container**_".
 * Spring Container is called **Context**
-* [Dependency Injection pattern](https://www.martinfowler.com/articles/injection.html)
-
+***
+* **Homework**:
+* [Dependency Injection pattern, Martin Fowler](https://www.martinfowler.com/articles/injection.html)
 
 ## <a name="lesson-04">Lesson 04 - DI and IoC (Dependency Injection and Inversion of Control)</a>
 
