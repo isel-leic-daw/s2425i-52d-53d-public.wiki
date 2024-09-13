@@ -1,6 +1,8 @@
 **Lessons:**
 * _09-09-2024_ - [Lesson 01 - DAW intro and distinguish from IPW and LS](#lesson-01)
 * _10-09-2024_ - [Lesson 02 - Spring Framework Intro](#lesson-02)
+* _13-09-2024_ - [Lesson 03 - Spring Controller life-cycle, Dependencies and Beans](#lesson-03)
+
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -59,7 +61,10 @@
   * ERROR: `Parameter 0 of constructor in ControllerExample required a bean of type 'ServiceGreetings' that could not be found.`
 * Class implementing `ServiceGreetings` must have the `@Component` annotation.
 * Classpath scanning and managed components - `@Component`
-* **Bean** - "_an object that is instantiated, assembled, and managed by a Spring container_".
+* **Bean** - "_an object that is instantiated, assembled, and managed by a **Spring container**_".
+* Spring Container is called **Context**
+* [Dependency Injection pattern](https://www.martinfowler.com/articles/injection.html)
+
 
 ## <a name="lesson-04">Lesson 04 - DI and IoC (Dependency Injection and Inversion of Control)</a>
 
