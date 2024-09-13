@@ -28,9 +28,47 @@
 * [Development Environment and Practices](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/00-02-development-environment-and-practices.adoc)
 ***
 * Build the Spring project and run the `jar`
-* Comparing Spring Controllers `!=` Express Routes
+* Comparing Spring **Controllers** `!=` Express **Routes**
 * Annotation `@RestController` and annotation `@GetMapping`
 * Testing with the browser and in terminal with `curl`
 * Analyzing the `Content-Type` response header and `Accept` request header
 * [Content negotiation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Content_negotiation)
+***
+* **Homework**:
+  * Request `curl -i http://localhost:8080/hello` and the `Content-Type` is `text/plain;charset=UTF-8`
+  * Request from a browser responds with `Content-Type` now `text/html; charset=UTF-8`.
+  * QUESTION: Can you change the curl request command to has the response also
+    with the `text/html` media type?
+
+## <a name="lesson-03">Lesson 03 - Spring Controller life-cycle, Dependencies and Beans</a>
+
+* _Controller life-cycle_
+* Using logging statements and multiple HTTP requests observe how many
+  `ControllerExample` instances are created?
+  * **One instance** by default. This behavior can be changed.
+* Observe the identifiers of the threads where the handler methods are called.
+  * **One instance** whose handlers (methods) are invoked by multiple threads
+* QUESTION: given the observations, what should be the restrictions to the instance state?
+***
+* `ControllerExample` `---->` `ServiceGreetings` (interface)
+* `ControllerExample` has a **dependency** of `ServiceGreetings` (interface):
+  * We need an instance of a class compatible with `ServiceGreetings` to 
+  instantiate `ControllerExample`
+* Spring has to resolve the **dependency**.
+* How Spring instantiates `ControllerExample`?
+  * ERROR: `Parameter 0 of constructor in ControllerExample required a bean of type 'ServiceGreetings' that could not be found.`
+* Class implementing `ServiceGreetings` must have the `@Component` annotation.
+* Classpath scanning and managed components - `@Component`
+* **Bean** - "_an object that is instantiated, assembled, and managed by a Spring container_".
+
+## <a name="lesson-04">Lesson 04 - DI and IoC (Dependency Injection and Inversion of Control)</a>
+
+* [Inversion of Control Containers and the Dependency Injection pattern](https://www.martinfowler.com/articles/injection.html)
+* Example of `MovieLister` `-->` `MovieFinder` `-->` `DataSourceClient`
+* Implementation of a simple DI and IoC function `loadInstanceOf(klass: KClass)`
+***
+* **Context** - In the Spring Framework, the _IoC container_ is often referred to as **context**.
+* `AnnotationConfigApplicationContext` - `scan()`, `refresh()`, `getBean()`
+* Lists injection
+* `Scope`: `singleton` _versus_ `prototype`
 
