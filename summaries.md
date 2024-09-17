@@ -69,12 +69,20 @@
 
 ## <a name="lesson-04">Lesson 04 - DI and IoC (Dependency Injection and Inversion of Control)</a>
 
+* Review Spring Basics: _Controller_, _Handlers_, _Component_ and _Bean_.
+***
 * [Inversion of Control Containers and the Dependency Injection pattern](https://www.martinfowler.com/articles/injection.html)
 * Example of `MovieLister` `-->` `MovieFinder` `-->` `DataSourceClient`
-* Implementation of a simple DI and IoC function `loadInstanceOf(klass: KClass)`
+* Only the _leafs_ of a _dependency graph_ have no dependencies.
+* [Mock](https://en.wikipedia.org/wiki/Mock_object) - "_an object that imitates a production object_"
+* Implementing `MovieFinderMock`
+* _Property Injection_ versus _Constructor Injection_
+
+## <a name="lesson-05">Lesson 04 - IoC/DI Container</a>
+
+* Implementation of a simple DI and IoC function `loadInstanceOf(klass: KClass<T>) : T`
 ***
 * **Context** - In the Spring Framework, the _IoC container_ is often referred to as **context**.
 * `AnnotationConfigApplicationContext` - `scan()`, `refresh()`, `getBean()`
 * Lists injection
 * `Scope`: `singleton` _versus_ `prototype`
-
