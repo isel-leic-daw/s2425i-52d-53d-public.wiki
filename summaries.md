@@ -1,8 +1,9 @@
 **Lessons:**
 * _09-09-2024_ - [Lesson 01 - DAW intro and distinguish from IPW and LS](#lesson-01)
-* _10-09-2024_ - [Lesson 02 - Spring Framework Intro](#lesson-02)
+* _09-09-2024_ - [Lesson 02 - Spring Framework Intro](#lesson-02)
 * _13-09-2024_ - [Lesson 03 - Spring Controller life-cycle, Dependencies and Beans](#lesson-03)
-
+* _16-09-2024_ - [Lesson 04 - DI and IoC (Dependency Injection and Inversion of Control)](#lesson-04)
+* _16-09-2024_ - [Lesson 05 - IoC/DI Container](#lesson-05)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -78,7 +79,7 @@
 * Implementing `MovieFinderMock`
 * _Property Injection_ versus _Constructor Injection_
 
-## <a name="lesson-05">Lesson 04 - IoC/DI Container</a>
+## <a name="lesson-05">Lesson 05 - IoC/DI Container</a>
 
 * Implementation of a simple DI and IoC function `loadInstanceOf(klass: KClass<T>) : T`
 ***
@@ -87,4 +88,6 @@
 * `Scope`: `singleton` _versus_ `prototype`
 * Lists injection
 
+## <a name="lesson-06">Lesson 06 - Bean annotation</a>
 
+* Example of `MovieLister` `-->` `MovieFinder` `-->` `DataSourceClientViaHttpClient` `-->` `HttpClient`
