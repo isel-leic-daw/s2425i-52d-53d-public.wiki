@@ -84,5 +84,7 @@
 ***
 * **Context** - In the Spring Framework, the _IoC container_ is often referred to as **context**.
 * `AnnotationConfigApplicationContext` - `scan()`, `refresh()`, `getBean()`
-* Lists injection
 * `Scope`: `singleton` _versus_ `prototype`
+* Lists injection
+
+
