@@ -85,9 +85,19 @@
 ***
 * **Context** - In the Spring Framework, the _IoC container_ is often referred to as **context**.
 * `AnnotationConfigApplicationContext` - `scan()`, `refresh()`, `getBean()`
-* `Scope`: `singleton` _versus_ `prototype`
+* `Scope`: `singleton` (by default) _versus_ `prototype`
 * Lists injection
 
-## <a name="lesson-06">Lesson 06 - Bean annotation</a>
+## <a name="lesson-06">Lesson 06 - Bean functions; Servlet API; Spring Arguments Binding;</a>
 
 * Example of `MovieLister` `-->` `MovieFinder` `-->` `DataSourceClientViaHttpClient` `-->` `HttpClient`
+* `@Bean` - marks a bean function
+***
+* HTTP servlet API: `HttpServlet` and `HttpFilter`
+  * `HttpServlet`: `doGet(HttpServletRequest, HttpServletResponse)`
+  * `HttpFilter`: `doFilter(HttpServletRequest, HttpServletResponse, FilterChain)`
+* [Servlet Container](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0#what-is-a-servlet-container):
+  * implements and manages instances of `HttpServletRequest`, `HttpServletResponse`, `FilterChain`.
+  * "_contains and manages **servlets** through their lifecycle._"
+  *  e.g. Jetty, Tomcat, etc
+* HTTP Servlet API `◄---` Spring MVC `--->` Servlet Container
