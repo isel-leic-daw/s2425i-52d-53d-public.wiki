@@ -4,6 +4,7 @@
 * _13-09-2024_ - [Lesson 03 - Spring Controller life-cycle, Dependencies and Beans](#lesson-03)
 * _16-09-2024_ - [Lesson 04 - DI and IoC (Dependency Injection and Inversion of Control)](#lesson-04)
 * _16-09-2024_ - [Lesson 05 - IoC/DI Container](#lesson-05)
+* _16-09-2024_ - [Lesson 06 - Bean functions; Servlet API;](#lesson-06)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -88,7 +89,7 @@
 * `Scope`: `singleton` (by default) _versus_ `prototype`
 * Lists injection
 
-## <a name="lesson-06">Lesson 06 - Bean functions; Servlet API; Spring Arguments Binding;</a>
+## <a name="lesson-06">Lesson 06 - Bean functions; Servlet API;</a>
 
 * Example of `MovieLister` `-->` `MovieFinder` `-->` `DataSourceClientViaHttpClient` `-->` `HttpClient`
 * `@Bean` - marks a bean function
@@ -100,4 +101,6 @@
   * implements and manages instances of `HttpServletRequest`, `HttpServletResponse`, `FilterChain`.
   * "_contains and manages **servlets** through their lifecycle._"
   *  e.g. Jetty, Tomcat, etc
-* HTTP Servlet API `◄---` Spring MVC `--->` Servlet Container
+* Servlet and Filter Pipeline
+* E.g. running `ExampleServlet` and `ExampleFilter`on Tomcat or Jetty
+
