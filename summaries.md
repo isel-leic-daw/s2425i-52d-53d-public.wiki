@@ -4,7 +4,10 @@
 * _13-09-2024_ - [Lesson 03 - Spring Controller life-cycle, Dependencies and Beans](#lesson-03)
 * _16-09-2024_ - [Lesson 04 - DI and IoC (Dependency Injection and Inversion of Control)](#lesson-04)
 * _16-09-2024_ - [Lesson 05 - IoC/DI Container](#lesson-05)
-* _16-09-2024_ - [Lesson 06 - Bean functions; Servlet API;](#lesson-06)
+* _20-09-2024_ - [Lesson 06 - Bean functions; Servlet API;](#lesson-06)
+* _23-09-2024_ - [Lesson 07 - Spring Arguments Binding and MessageConverter](#lesson-07)
+* _23-09-2024_ - [Lesson 08 - Lab 1 - Filter, Interceptor and Arguments Resolver](#lesson-08)
+
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -122,4 +125,5 @@
 
 ## <a name="lesson-08">Lesson 08 - Lab 1 - Filter, Interceptor and Arguments Resolver</a>
 
-* [Lab1](/i53d-lesson07/lesson08-lab1/Lab01-Parsers-Convs-Filters-Intercep.adoc)
+* [Lab1](../../blob/main/lesson08-lab1/Lab01-Parsers-Convs-Filters-Intercep.adoc)
+
