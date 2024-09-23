@@ -104,3 +104,22 @@
 * Servlet and Filter Pipeline
 * E.g. running `ExampleServlet` and `ExampleFilter`on Tomcat or Jetty
 
+## <a name="lesson-07">Lesson 07 - Spring Arguments Binding and MessageConverter</a>
+
+* HTTP Servlet API `◄---` Spring MVC `--->` Servlet Container
+* `@PathVariable` - Binding path variables to arguments.
+* `@RequestParam` - Binding query string values to arguments (Nullable for optional).
+* `@RequestBody` - Binding HTTP request body in JSON to an argument.
+* [Bean Validation](https://beanvalidation.org) - "_Express validation rules in a standardized way using annotation-based constraints_"
+* Dependency => `spring-boot-starter-validation` => `@Valid` 
+* Built-in return value handling in Spring: String and JSON
+***
+* `WebMvcConfigurer` - configure Argument Resolvers and Message Converters
+  * `HandlerMethodArgumentResolver`
+  * `AbstractGenericHttpMessageConverter` => Processing the HTTP body (request and/or response).
+* _Filters_ -> `DispatcherServlet` -> _Interceptors_ -> Arg resolution | Return value handling -> _Handlers_
+* `HandlerMethod` - represents a Spring handler in a Controller instance.
+
+## <a name="lesson-08">Lesson 08 - Lab 1 - Filter, Interceptor and Arguments Resolver</a>
+
+* [Lab1](/i53d-lesson07/lesson08-lab1/Lab01-Parsers-Convs-Filters-Intercep.adoc)
