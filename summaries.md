@@ -138,6 +138,6 @@
 * **Domain model**: **immutable**; **no side-effects**; has no dependencies on Service or Repository.
 * Use case for Agendify web app (~ e.g. Doodle)
 * Testing the Service with Repositories mocks.
-* MockK - mocking library for Kotlin.
+* [MockK](https://mockk.io/) - mocking library for Kotlin.
 ****
 * Resource: [Backend Code organization by Pedro Felix](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/01-02-backend-code-organization.adoc)
