@@ -7,7 +7,7 @@
 * _20-09-2024_ - [Lesson 06 - Bean functions; Servlet API;](#lesson-06)
 * _23-09-2024_ - [Lesson 07 - Spring Arguments Binding and MessageConverter](#lesson-07)
 * _23-09-2024_ - [Lesson 08 - Lab 1 - Filter, Interceptor and Arguments Resolver](#lesson-08)
-
+* _23-09-2024_ - [Lesson 09 - Organizing and testing backend software](#lesson-09)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -127,3 +127,17 @@
 
 * [Lab1](../../blob/main/lesson08-lab1/Lab01-Parsers-Convs-Filters-Intercep.adoc)
 
+## <a name="lesson-09">Lesson 09 - Organizing and testing backend software</a>
+
+* Review - Spring Web MVC provides: 
+  * DI + Controllers/Handlers management + HTTP Server integration
+  * Mapping between HTTP protocol <-> Controller handlers 
+* Why a **Service**?
+* **Service** `-->` **Domain** `<--` **Repository**
+* Different implementations of Repository: JDBI, JPA, other.
+* **Domain model**: **immutable**; **no side-effects**; has no dependencies on Service or Repository.
+* Use case for Agendify web app (~ e.g. Doodle)
+* Testing the Service with Repositories mocks.
+* MockK - mocking library for Kotlin.
+****
+* Resource: [Backend Code organization by Pedro Felix](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/01-02-backend-code-organization.adoc)
