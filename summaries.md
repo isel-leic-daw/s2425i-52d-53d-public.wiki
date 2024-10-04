@@ -155,10 +155,16 @@
 * Manage Database **connections** and **transactions**;
 * `TransactionManager` `---new-->` `Transaction` `--uses/new-->*` `Repository`
 ```kotlin
+/**
+ * block > operations using the repositories provided by a Transaction, 
+ * e.g. createParticipant:
+ * 1. repoParticipants.findByEmail(email) // return Failure if already exist
+ * 2. repoParticipants.createParticipant(name, email, kind)
+ */
 interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 ```
 * `TransactionManager` life-cycle managed by DI/IoC container
-* `Transaction` life-cycle out of the scope of the DI/IoC container (managed by a `TransactionManager`).
+* `Transaction` life-cycle **out of the scope** of the DI/IoC container (managed by a `TransactionManager`).
 * `Either<L,R>` - Strongly typed representation of failure.
 * **Controller** should handle all types of `Failure` (i.e. `Either.Left`) returned by a **Service**.
 * [RFC 7807 - Problem Details for HTTP APIs](https://datatracker.ietf.org/doc/html/rfc7807)
