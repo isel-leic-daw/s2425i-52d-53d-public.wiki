@@ -7,7 +7,10 @@
 * _20-09-2024_ - [Lesson 06 - Bean functions; Servlet API;](#lesson-06)
 * _23-09-2024_ - [Lesson 07 - Spring Arguments Binding and MessageConverter](#lesson-07)
 * _23-09-2024_ - [Lesson 08 - Lab 1 - Filter, Interceptor and Arguments Resolver](#lesson-08)
-* _23-09-2024_ - [Lesson 09 - Organizing and testing backend software](#lesson-09)
+* _27-09-2024_ - [Lesson 09 - Organizing and testing backend software](#lesson-09)
+* _30-09-2024_ - Lesson 10 - Lab 2 - Project
+* _30-09-2024_ - Lesson 11 - Lab 3 - Project
+* _04-10-2024_ - [Lesson 12 - HTTP API; RFC 7807 Problem Details; `Either`; `TransactionManager`](#lesson-12)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -135,9 +138,29 @@
 * Why a **Service**?
 * **Service** `-->` **Domain** `<--` **Repository**
 * Different implementations of Repository: JDBI, JPA, other.
-* **Domain model**: **immutable**; **no side-effects**; has no dependencies on Service or Repository.
+* **Domain model**:
+  * **immutable**;
+  * **no side-effects**;
+  * has no **dependencies** on Service or Repository.
 * Use case for Agendify web app (~ e.g. Doodle)
 * Testing the Service with Repositories mocks.
 * [MockK](https://mockk.io/) - mocking library for Kotlin.
 ****
 * Resource: [Backend Code organization by Pedro Felix](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/01-02-backend-code-organization.adoc)
+
+## <a name="lesson-12">Lesson 12 - HTTP API; RFC 7807 Problem Details; `Either`; `TransactionManager`</a>
+
+* Maintain the **domain model** with associations that have single multiplicity.
+* Managing Many-to-One relationships at the **Repository** Level.
+* Manage Database **connections** and **transactions**;
+* `TransactionManager` `---new-->` `Transaction` `--uses/new-->*` `Repository`
+```kotlin
+interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
+```
+* `TransactionManager` life-cycle managed by DI/IoC container
+* `Transaction` life-cycle out of the scope of the DI/IoC container (managed by a `TransactionManager`).
+* `Either<L,R>` - Strongly typed representation of failure.
+* **Controller** should handle all types of `Failure` (i.e. `Either.Left`) returned by a **Service**.
+* [RFC 7807 - Problem Details for HTTP APIs](https://datatracker.ietf.org/doc/html/rfc7807)
+* Auxiliary sealed class `Problem` to manage `application/problem+json` responses.
+* `WebTestClient`
