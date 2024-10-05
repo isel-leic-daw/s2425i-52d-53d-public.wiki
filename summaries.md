@@ -145,6 +145,7 @@
 * Use case for Agendify web app (~ e.g. Doodle)
 * Testing the Service with Repositories mocks.
 * [MockK](https://mockk.io/) - mocking library for Kotlin.
+* <img height="300" src="agendify-domain.svg">
 ****
 * Resource: [Backend Code organization by Pedro Felix](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/01-02-backend-code-organization.adoc)
 
@@ -170,3 +171,4 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * [RFC 7807 - Problem Details for HTTP APIs](https://datatracker.ietf.org/doc/html/rfc7807)
 * Auxiliary sealed class `Problem` to manage `application/problem+json` responses.
 * `WebTestClient`
+
