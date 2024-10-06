@@ -171,4 +171,8 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * [RFC 7807 - Problem Details for HTTP APIs](https://datatracker.ietf.org/doc/html/rfc7807)
 * Auxiliary sealed class `Problem` to manage `application/problem+json` responses.
 * `WebTestClient`
-
+***
+* Lecture Notes by Pedro Felix:
+  * [The architecture of the World Wide Web](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/02-01-web-architecture.adoc)
+  * [HTTP - Hypertext Transfer Protocol](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/02-02-the-http-protocol.adoc)
+  * [HTTP Protocol (slides)](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/02-03-the-http-protocol-slides.pdf)
