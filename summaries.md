@@ -149,7 +149,9 @@
 * Testing the Service with Repositories mocks.
 * [MockK](https://mockk.io/) - mocking library for Kotlin.
 <img height="300" src="agendify-domain.svg">
+
 ****
+
 * Resource: [Backend Code organization by Pedro Felix](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/01-02-backend-code-organization.adoc)
 
 ## <a name="lesson-12">Lesson 12 - HTTP API; RFC 7807 Problem Details; `Either`; `TransactionManager`</a>
@@ -191,7 +193,7 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * `repository-jdbi` folders:
   * `/src/sql` contains `create-schema.sql`
   * `/tests` contains docker file `Dockerfile-db-test` to build a Docker image to run Postgres.
-  * `/tests/scripts/wait-for-postgres.sh` - an auxiliary shell script that checks when PostgreSQL is running and ready to accept connections.
+  * `/tests/scripts/wait-for-postgres.sh` - checks when PostgreSQL is running and ready to accept connections.
 * `Dockerfile` `<---` `Image` `<---*` `Container`:
   * **Dockerfile**: contains instructions for _building_ a Docker image.
   * **Image**: read-only _template_ used to create containers.
@@ -203,5 +205,19 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 
 ## <a name="lesson-15">Lesson 15 - Environment Configuration, Setup and Teardown; CI;</a>
 
+* Make the **Gradle test** task dependent on **Docker Compose** to manage the PostgreSQL **container lifecycle**.
+* **Docker Compose** tool for running multi-container Docker applications:
+  * **Service**: Represents a single container, e.g. `db-tests`
+  * `docker-compose.yml` - configuration file.
+  * `docker compose up` - start the application by creating and starting all services.
+  * `docker-compose down` - stops and removes containers.
 * [Syntax style rules and enforcement](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/00-02-development-environment-and-practices.adoc#syntax-style-rules-and-enforcement), e.g. using [ktlint](https://pinterest.github.io/ktlint)
 * [Continuous integration and continuous check](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/00-02-development-environment-and-practices.adoc#continuous-integration-and-continuous-check), e.g. using [GitHub actions](https://docs.github.com/en/actions)
+* [Using secrets in GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)
+* Project `agendify` class `Environment` gets `DB_URL` from env variable.
+* Running `http-api` tests with different implementations of repository: in-memory and JDBI.
+* Context configuration with Profiles:
+  * `spring.main.allow-bean-definition-overriding=true`
+  * `@Profile`- associate a Bean or configuration to a Profile
+  * `@ActiveProfiles` - select the profile to be activated with the context.
+* Module `host`
