@@ -11,6 +11,9 @@
 * _30-09-2024_ - Lesson 10 - Lab 2 - Project
 * _30-09-2024_ - Lesson 11 - Lab 3 - Project
 * _04-10-2024_ - [Lesson 12 - HTTP API; RFC 7807 Problem Details; `Either`; `TransactionManager`](#lesson-12)
+* _07-10-2024_ - [Lesson 13 - Lesson 13 - JDBI; `repository-jdbi`; Docker; Parameterized Tests;](#lesson-13)
+* _07-10-2024_ - Lesson 14 - Lab 4 - Project
+* _11-10-2024_ - [Lesson 15 - Environment Configuration, Setup and Teardown; CI;](#lesson-15)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -145,7 +148,7 @@
 * Use case for Agendify web app (~ e.g. Doodle)
 * Testing the Service with Repositories mocks.
 * [MockK](https://mockk.io/) - mocking library for Kotlin.
-* <img height="300" src="agendify-domain.svg">
+<img height="300" src="agendify-domain.svg">
 ****
 * Resource: [Backend Code organization by Pedro Felix](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/01-02-backend-code-organization.adoc)
 
@@ -176,3 +179,29 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
   * [The architecture of the World Wide Web](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/02-01-web-architecture.adoc)
   * [HTTP - Hypertext Transfer Protocol](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/02-02-the-http-protocol.adoc)
   * [HTTP Protocol (slides)](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/02-03-the-http-protocol-slides.pdf)
+
+
+## <a name="lesson-13">Lesson 13 - Lesson 13 - JDBI; `repository-jdbi`; Docker; Parameterized Tests;</a>
+
+* JDBI (Java Database Interface) - high-level library that simplifies JDBC interactions.
+* JDBI `Handle` - connection wrapper that manages database interaction and lifecycle.
+* `repository-jdbi` - `TransactionManager` on `run(block)`:
+  1. manages an `Handle` per `Transaction`;
+  2. a `Transaction` instantiates repositories with given `Handle`.
+* `repository-jdbi` folders:
+  * `/src/sql` contains `create-schema.sql`
+  * `/tests` contains docker file `Dockerfile-db-test` to build a Docker image to run Postgres.
+  * `/tests/scripts/wait-for-postgres.sh` - an auxiliary shell script that checks when PostgreSQL is running and ready to accept connections.
+* `Dockerfile` `<---` `Image` `<---*` `Container`:
+  * **Dockerfile**: contains instructions for _building_ a Docker image.
+  * **Image**: read-only _template_ used to create containers.
+  * **Container**: _isolated_ execution environment that packages an application and its dependencies.
+* "_The same way that **processes** are created from **executable** files, **containers** are created from container **images**._"
+* Running **Service** tests with different repository implementations, such as in-memory and JDBI.
+* Junit Jupiter API for `@ParameterizedTest` and `@MethodSource`
+
+
+## <a name="lesson-15">Lesson 15 - Environment Configuration, Setup and Teardown; CI;</a>
+
+* [Syntax style rules and enforcement](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/00-02-development-environment-and-practices.adoc#syntax-style-rules-and-enforcement), e.g. using [ktlint](https://pinterest.github.io/ktlint)
+* [Continuous integration and continuous check](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/lecture-notes/00-02-development-environment-and-practices.adoc#continuous-integration-and-continuous-check), e.g. using [GitHub actions](https://docs.github.com/en/actions)
