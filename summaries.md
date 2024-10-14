@@ -14,6 +14,7 @@
 * _07-10-2024_ - [Lesson 13 - Lesson 13 - JDBI; `repository-jdbi`; Docker; Parameterized Tests;](#lesson-13)
 * _07-10-2024_ - Lesson 14 - Lab 4 - Project
 * _11-10-2024_ - [Lesson 15 - Environment Configuration, Setup and Teardown; CI;](#lesson-15)
+* _14-10-2024_ - [Lesson 16 - SignUp; Login; Authentication Tokens;](#lesson-16)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -202,7 +203,6 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * Running **Service** tests with different repository implementations, such as in-memory and JDBI.
 * Junit Jupiter API for `@ParameterizedTest` and `@MethodSource`
 
-
 ## <a name="lesson-15">Lesson 15 - Environment Configuration, Setup and Teardown; CI;</a>
 
 * Make the **Gradle test** task dependent on **Docker Compose** to manage the PostgreSQL **container lifecycle**.
@@ -221,3 +221,24 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
   * `@Profile`- associate a Bean or configuration to a Profile
   * `@ActiveProfiles` - select the profile to be activated with the context.
 * Module `host`
+
+## <a name="lesson-16">Lesson 16 - SignUp; Login; Authentication Tokens;</a>
+
+* Authentication flow:
+  1. &#128100; `-->` login `-->` token
+  2. &#128100; `--  Authorization: Bearer <token> -->` _validate_; _find user_; ...
+  3. &#128100; `--  Authorization: ...` ...
+* Bearer authentication scheme
+* `TokenEncoder`:
+  * takes a token and produces a _validation information_ that can be stored in the database.
+  * the token should be hard to compute from this information, but easy to validate.
+* Configurations: TTL and maximum number of tokens per user.
+* HTTP pipeline:
+  1. **`AuthenticationInterceptor`**:
+     1. Checks if the handler requires authentication.
+     2. If so, verifies the token and retrieves the associated user.
+     3. Add an `AuthenticatedUser` object to the request attributes.
+  2. **`AuthenticatedUserArgumentResolver`**
+     1. Applied to handlers with an `AuthenticatedUser` argument.
+     2. Retrieves the `AuthenticatedUser` object from the request attributes.
+
