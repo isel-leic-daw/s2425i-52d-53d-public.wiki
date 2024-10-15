@@ -8,3 +8,4 @@
 ***
 * [Summaries](summaries)
 * [Project for the 2024/2025 Fall Semester](https://github.com/isel-leic-daw/s2425i-51d-51n-public/blob/main/docs/project-requirements.md)
+* [Presentation suggestions](Presentation-suggestions.md)
