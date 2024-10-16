@@ -15,6 +15,7 @@
 * _07-10-2024_ - Lesson 14 - Lab 4 - Project
 * _11-10-2024_ - [Lesson 15 - Environment Configuration, Setup and Teardown; CI;](#lesson-15)
 * _14-10-2024_ - [Lesson 16 - SignUp; Login; Authentication Tokens;](#lesson-16)
+* _14-10-2024_ - Lesson 17 - Lab 5 - Project
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
