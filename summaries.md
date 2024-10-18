@@ -253,5 +253,6 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * Keep Alice ~ comment line (one starting with a `:` character)
 * Spring MVC support for the SSE specification: `SseEmitter` class.
 <img height="130" src="SseEmitter-classes.svg">
+
 * Implementing route on Agendify Web App to listen SSE for updated `TimeSlot` instances.
 <img height="300" src="UpdatedTimeSlotEmitter.svg">
