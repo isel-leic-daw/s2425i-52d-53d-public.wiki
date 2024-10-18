@@ -250,6 +250,8 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * Sending events in the context of an **unfinished** response.
 * The [**Server-sent Events** specification](https://html.spec.whatwg.org/multipage/server-sent-events.html), namely its media-type: `text/event-stream`
 * `Last-Event-ID` HTTP request header and the `EventSource` object reestablishing the connection.
+* Keep Alice ~ comment line (one starting with a `:` character)
 * Spring MVC support for the SSE specification: `SseEmitter` class.
-
-
+<img height="300" src="SseEmitter-classes.svg">
+* Implementing route on Agendify Web App to listen SSE for updated `TimeSlot` instances.
+<img height="300" src="UpdatedTimeSlotEmitter.svg">
