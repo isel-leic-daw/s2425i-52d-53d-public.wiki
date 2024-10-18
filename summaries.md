@@ -16,6 +16,7 @@
 * _11-10-2024_ - [Lesson 15 - Environment Configuration, Setup and Teardown; CI;](#lesson-15)
 * _14-10-2024_ - [Lesson 16 - SignUp; Login; Authentication Tokens;](#lesson-16)
 * _14-10-2024_ - Lesson 17 - Lab 5 - Project
+* _18-10-2024_ - [Lesson 18 - Server-sent events (SSE);](#lesson-18)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -226,9 +227,9 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 ## <a name="lesson-16">Lesson 16 - SignUp; Login; Authentication Tokens;</a>
 
 * Authentication flow:
-  1. &#128100; `-->` login `-->` token
-  2. &#128100; `--  Authorization: Bearer <token> -->` _validate_; _find user_; ...
-  3. &#128100; `--  Authorization: ...` ...
+  1. &#128100; `-- username/password -------------->` login `-->` token
+  2. &#128100; `-- Authorization: Bearer <token> -->` _validate_; _find user_; ...
+  3. &#128100; `-- Authorization: ...` ...
 * Bearer authentication scheme
 * `TokenEncoder`:
   * takes a token and produces a _validation information_ that can be stored in the database.
@@ -242,4 +243,12 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
   2. **`AuthenticatedUserArgumentResolver`**
      1. Applied to handlers with an `AuthenticatedUser` argument.
      2. Retrieves the `AuthenticatedUser` object from the request attributes.
+
+## <a name="lesson-18">Lesson 18 - Server-sent events</a>
+
+* Using client established connections to send server initiated events.
+* Sending events in the context of an **unfinished** response.
+* The [**Server-sent Events** specification](https://html.spec.whatwg.org/multipage/server-sent-events.html), namely its media-type: `text/event-stream`
+* Spring MVC support for the SSE specification: `SseEmitter` class.
+
 
