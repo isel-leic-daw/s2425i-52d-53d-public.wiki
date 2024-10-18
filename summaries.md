@@ -249,7 +249,7 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * Using client established connections to send server initiated events.
 * Sending events in the context of an **unfinished** response.
 * The [**Server-sent Events** specification](https://html.spec.whatwg.org/multipage/server-sent-events.html), namely its media-type: `text/event-stream`
-* `Last-Event-ID` HTTP request header and the `EventSource` object to reestablish the connection.
+* `Last-Event-ID` HTTP request header and the `EventSource` object reestablishing the connection.
 * Spring MVC support for the SSE specification: `SseEmitter` class.
 
 
