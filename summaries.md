@@ -17,6 +17,9 @@
 * _14-10-2024_ - [Lesson 16 - SignUp; Login; Authentication Tokens;](#lesson-16)
 * _14-10-2024_ - Lesson 17 - Lab 5 - Project
 * _18-10-2024_ - [Lesson 18 - Server-sent events (SSE)](#lesson-18)
+* _21-10-2024_ - Lesson 19 - Project Phase 1 - presentations
+* _21-10-2024_ - Lesson 20 - Project Phase 1 - presentations
+* _25-10-2024_ - [Lesson 21 - TypeScript Introduction](#lesson-21)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -256,3 +259,20 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 
 * Implementing route on Agendify Web App to listen SSE for updated `TimeSlot` instances.
 <img height="300" src="UpdatedTimeSlotEmitter.svg">
+
+## <a name="lesson-21">Lesson 21 - TypeScript Introduction</a>
+
+* TypeScript type system.
+* Primitive types: `string`, `number`, and `boolean`.
+* Object types. Type `any`
+* Structural Type System:
+  * "_type checking focuses on the shape that values have._"
+* Type alias and `interface`
+* Unions, discriminated unions, and type narrowing.
+* Generics
+* Arrays
+* See: [TypeScript for JavaScript Programmers](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html)
+***
+* Exercises:
+  * Fix the TypeScript code in the following [TypeScript Playground](https://www.typescriptlang.org/play?#code/C4TwDgpgBAZglgDwLLQLxQN4BMIGcDGATnGMHAPYB2AXFAERgA2AhvhABbmM6Gzm-MooSEPbNgUXJwCu3KACNo+MZQDmELHQC+AKB0B6fVDDEAtnDIA3aMLw78VXBOYBlYMTW14yNPXYRGRnI6e0dnADlpU0VCL0QUKHQARgAmAGYAFgBWUMonKGYAIXIuCGYaWHjfd2kIPUMCwkJmEFxc-Nd3ODUAQSaWuJ9EqABtOgAJAKC6ABp6AHV+bjoAXXqjcnkAKwh8CVs22yg3aRxKCXQMHSgbqEpmUwhBlBnr28p5WMqfV91250YcDYz18V1udweT3oPUBbFmbxuHy+qUyOT+DVwUSE4DsMGklD2FEoUCw5Bc5EewHY3VUAApumBpMAQQBKTB6cFwGBQWm2cjchlMxKodB0JweVR0Nlg8G3Bx5UoAOiCdMFwEVwHIAFUwJBCABhZi4CC0lkshFQLRQALG9myuWOJUq+mURkSAC0UDS5vBuj+8o6-RAAHkYG4JcHCJFohBCLgQcMxjCgRBZlAUdk1gYjFg4AQzN1xBpJFiDjojgAlPCyC5QHQAH0wAGtulgQXNY4R+LQAKJNfi6RsYFuUNvfF6SYDiaTxu5RGJ-PEEshUEnkHqUchU2MAFWpalphGrjGZUCrmJP0otuAA7hZlIfj+qR1gr-abvgjdA6JQIMAb-wTbup2-B0LQMrvg6CqMBAyrkHSR4XuqIGED6kG3J8ZRNgA3Bavp4XKX5+MAwBgO6iFgI4qbgQR9oBk68GPkhiovmh6EKEezA4bRloWn6OhAA)
+  * [Exercise on the TypeScript type system](exercise-ts-ts.md)
