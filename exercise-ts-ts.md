@@ -24,7 +24,7 @@ const items = [
     "item 2",
 ]
 createElement("ul", null,
-    items.map(item => createElement("li", null, item))
+    ...items.map(item => createElement("li", null, item))
 )
 
 // invalid usages

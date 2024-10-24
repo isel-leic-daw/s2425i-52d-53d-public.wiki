@@ -268,7 +268,7 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * Object types.
 * Optional properties - `<prop name>?:...`
 * [**Structural Type** System](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html):
-  * "_type checking focuses on the shape that values have._"
+  * "_type checking focuses on the **shape** that values have._"
 * **Type alias** - a name for any type. Syntax: `type <name> = ...`
 * `interface` => an **_open_** type, which is **always extendable**.
 * Unions, discriminated unions, and type narrowing.
