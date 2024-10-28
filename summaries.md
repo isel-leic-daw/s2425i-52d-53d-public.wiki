@@ -20,6 +20,8 @@
 * _21-10-2024_ - Lesson 19 - Project Phase 1 - presentations
 * _21-10-2024_ - Lesson 20 - Project Phase 1 - presentations
 * _25-10-2024_ - [Lesson 21 - TypeScript Introduction](#lesson-21)
+* _28-10-2024_ - [Lesson 22 - Browser as JS host](#lesson-22)
+* _28-10-2024_ - [Lesson 23 - Modules: CommonJs vs ESM; Bundler e.g. WebPack](#lesson-23)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -302,11 +304,11 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * The motivation for an application build step:
   - transforming the **source files** into the resources provided to the browser.
 * **Bundling** may include:
- - **reduction of the HTTP requests** needed to load the script resources.
- - Minification - reduction of the script size.
- - "_transpiling_" (Source-to-source compiler):
-   - translate different language on the source files, namely TypeScript.
-   - translate unsupported Browser features, e.g. Common JS.
+  - **reduction of the HTTP requests** needed to load the script resources.
+  - Minification - reduction of the script size.
+  - "_transpiling_" (Source-to-source compiler):
+    - translate different language on the source files, namely TypeScript.
+    - translate unsupported Browser features, e.g. Common JS.
 * `webpack` and `webpack-cli`:
   * `src` and `dist`
   * bundling, minifying and "_transpiling_"
