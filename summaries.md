@@ -293,7 +293,7 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
   - The processing of the script contents is **_deferred_**
   - That module may import other ES modules => HTTP request to that resource.
 ***
-* [Exercises about document loading](exercise-browser-js.adoc)
+* [Exercises about document loading](exercise-browser-js)
 
 ## <a name="lesson-23">Lesson 23 - Modules: CommonJs vs ESM; Bundler e.g. WebPack</a>
 
