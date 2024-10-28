@@ -279,3 +279,34 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * Exercises:
   * Fix the TypeScript code in the following [TypeScript Playground](https://www.typescriptlang.org/play?#code/C4TwDgpgBAZglgDwLLQLxQN4BMIGcDGATnGMHAPYB2AXFAERgA2AhvhABbmM6Gzm-MooSEPbNgUXJwCu3KACNo+MZQDmELHQC+AKB0B6fVDDEAtnDIA3aMLw78VXBOYBlYMTW14yNPXYRGRnI6e0dnADlpU0VCL0QUKHQARgAmAGYAFgBWUMonKGYAIXIuCGYaWHjfd2kIPUMCwkJmEFxc-Nd3ODUAQSaWuJ9EqABtOgAJAKC6ABp6AHV+bjoAXXqjcnkAKwh8CVs22yg3aRxKCXQMHSgbqEpmUwhBlBnr28p5WMqfV91250YcDYz18V1udweT3oPUBbFmbxuHy+qUyOT+DVwUSE4DsMGklD2FEoUCw5Bc5EewHY3VUAApumBpMAQQBKTB6cFwGBQWm2cjchlMxKodB0JweVR0Nlg8G3Bx5UoAOiCdMFwEVwHIAFUwJBCABhZi4CC0lkshFQLRQALG9myuWOJUq+mURkSAC0UDS5vBuj+8o6-RAAHkYG4JcHCJFohBCLgQcMxjCgRBZlAUdk1gYjFg4AQzN1xBpJFiDjojgAlPCyC5QHQAH0wAGtulgQXNY4R+LQAKJNfi6RsYFuUNvfF6SYDiaTxu5RGJ-PEEshUEnkHqUchU2MAFWpalphGrjGZUCrmJP0otuAA7hZlIfj+qR1gr-abvgjdA6JQIMAb-wTbup2-B0LQMrvg6CqMBAyrkHSR4XuqIGED6kG3J8ZRNgA3Bavp4XKX5+MAwBgO6iFgI4qbgQR9oBk68GPkhiovmh6EKEezA4bRloWn6OhAA)
   * [Exercise on the TypeScript type system](exercise-ts-ts)
+
+## <a name="lesson-22">Lesson 22 - Browser as JS host</a>
+
+* HTML tag `script` to embed or refer to JavaScript code.
+* Without modules support:
+  - No isolation between different JS files
+  - Declarations visible in global scope
+* Demo: conflict between top-level declarations in different JS files
+* `<script type="module" ...` - causes the code to be treated as an **ES module**:
+  - The processing of the script contents is **_deferred_**
+  - That module may import other ES modules => HTTP request to that resource.
+
+## <a name="lesson-23">Lesson 23 - Modules: CommonJs vs ESM; Bundler e.g. WebPack</a>
+
+* **Common JS** modules via JS API: object `exports` and function `require`
+* **EcmaScript modules** _keywords_: `export` and `import`
+* Demo: `main.js` `-->` `lib1.js` `-->` `lib2.js`
+* Comparing dependency resolution on Node _vs_ Browser--HTTP server
+* NO native Browser support for Common JS modules
+***
+* The motivation for an application build step:
+  - transforming the **source files** into the resources provided to the browser.
+* **Bundling** may include:
+ - **reduction of the HTTP requests** needed to load the script resources.
+ - Minification - reduction of the script size.
+ - "_transpiling_" (Source-to-source compiler):
+   - translate different language on the source files, namely TypeScript.
+   - translate unsupported Browser features, e.g. Common JS.
+* `webpack` and `webpack-cli`:
+  * `src` and `dist`
+  * bundling, minifying and "_transpiling_"
