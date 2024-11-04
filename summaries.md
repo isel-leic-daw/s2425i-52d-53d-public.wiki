@@ -22,6 +22,8 @@
 * _25-10-2024_ - [Lesson 21 - TypeScript Introduction](#lesson-21)
 * _28-10-2024_ - [Lesson 22 - Browser as JS host](#lesson-22)
 * _28-10-2024_ - [Lesson 23 - Modules: CommonJs vs ESM; Bundler e.g. WebPack](#lesson-23)
+* _04-11-2024_ - [Lesson 24 - React Intro; React and ReactDom API; JSX;](#lesson-24)
+* _04-11-2024_ - [Lesson 25 - Reconciliation; React Components;](#lesson-25)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -314,3 +316,39 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * `webpack` and `webpack-cli`:
   * `src` and `dist`
   * bundling, minifying and "_transpiling_"
+
+## <a name="lesson-24">Lesson 24 - React Intro; React and ReactDom API; JSX;</a>
+
+* **GUI** development approaches: From **_Imperative_** to **_Declarative_**:
+  * Imperative e.g. AWT, Windows Forms, GWT, others
+  * Declarative e.g. React, Jetpack Compose, Flutter, others
+* **React approach**:
+  * **GUI** = **Tree**
+  * State is **Immutable**
+  * life-cycle: S1 `->` S2 `->` ...  `->` SN
+  * _f(model) => Tree_
+* Frontend Dev Environment:
+  * **Dev dependencies**: _Webpack_, _Typecript_, _React_ and _React DOM_
+  * **Config**: Typecript and Webpack config: `ts-loader`
+  * **HTTP server**: `serve`, **`webpack-dev-server`**, or other
+* React and ReactDom API
+* **Virtual Tree != DOM Tree**
+* **JSX**:
+  * Syntax extension for JavaScript that lets you write HTML-like markup within JavaScript
+  * Like a _web template_ syntax WITHOUT the need of special control flow dialects like `#each`, `:each`, and others
+
+## <a name="lesson-25">Lesson 25 - Reconciliation; React Components;</a>
+
+* **Reconciliation**: _Virtual Tree_ `=>` _DOM Tree_
+  * "_React can decide exactly which components in the tree need re-rendering and skip over the ones that don’t._"
+* **Defining components** and creating elements using components.
+* **React Components** as _pure_ functions: 
+  * **Idempotent** – the same result for the same inputs
+  * No side effects
+  * **Does not mutate** non-local values:
+* **React Components**: 
+  * **Never call** component functions directly 
+  * **Don’t call** them as regular functions.
+  * Components should **only be used in JSX**.
+  * **React should call it**.
+* Passing properties JSX to React Component
