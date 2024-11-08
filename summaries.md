@@ -24,6 +24,7 @@
 * _28-10-2024_ - [Lesson 23 - Modules: CommonJs vs ESM; Bundler e.g. WebPack](#lesson-23)
 * _04-11-2024_ - [Lesson 24 - React Intro; React and ReactDom API; JSX;](#lesson-24)
 * _04-11-2024_ - [Lesson 25 - Reconciliation; React Components;](#lesson-25)
+* _08-11-2024_ - [Lesson 26 - State and React Hooks](#lesson-26)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -352,3 +353,37 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
   * Components should **only be used in JSX**.
   * **React should call it**.
 * Passing properties JSX to React Component
+
+## <a name="lesson-26">Lesson 26 - State and React Hooks</a>
+
+* _Componente need to "remember" things_.
+* **State** `=>` A Component's Memory
+* How to manage State on Component Functions ?
+  - global state? **AVOID** mutable global state  
+  - Instance Fields? **NO** Gui components with classes
+  - Closures? **NO** isolation
+* **DON'T DO THIS**
+```js
+let count = 0
+function Counter({}) {
+  return (
+    <div>
+      <button onClick={() => {count++; root.render((<Counter/>))}}>
+        +
+      </button>
+  ...
+```
+* **Hooks**: special functions ONLY available while React is rendering
+* _let you “hook into” different **React features**_.
+* You “use” React features at the top of your component, similar to how you “import” modules at the top of your file.
+* E.g. `useState`, you are telling React that you want this component to **remember something**.
+* **WITHOUT a conditional order** between several uses of `useSate()`!!!!
+* Hooks rely on a **stable call order** on every **render** of the same component.
+* `useState` gives you an array containing 2 values:
+  - The state variable with the value you stored.
+  - The state setter function .
+    * `=>` trigger React to render the component again.
+* State is **ISOLATED** and **PRIVATE** 
+* **If you render the same component twice, each copy will have completely isolated state!**
+* State is **fully private** to the component declaring it.
+
