@@ -356,13 +356,13 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 
 ## <a name="lesson-26">Lesson 26 - State and React Hooks</a>
 
-* _Componente need to "remember" things_.
-* **State** `=>` A Component's Memory
-* How to manage State on Component Functions ?
-  - global state? **AVOID** mutable global state  
-  - Instance Fields? **NO** Gui components with classes
-  - Closures? **NO** isolation
-* **DON'T DO THIS**
+* "_Componente need to "remember" things_"
+* **State** `=>` "_A Component's Memory_"
+* How to manage **State** in **Functional Components**?
+  - Global State?? **AVOID** **mutable** global state  
+  - Instance Fields?? **NO** Gui components through classes definition
+  - Closures?? **NO** adequate isolation
+* **DON'T DO THIS**:
 ```js
 let count = 0
 function Counter({}) {
