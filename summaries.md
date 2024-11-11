@@ -25,6 +25,9 @@
 * _04-11-2024_ - [Lesson 24 - React Intro; React and ReactDom API; JSX;](#lesson-24)
 * _04-11-2024_ - [Lesson 25 - Reconciliation; React Components;](#lesson-25)
 * _08-11-2024_ - [Lesson 26 - State and React Hooks](#lesson-26)
+* _11-11-2024_ - [Lesson 27 - Effects](#lesson-27)
+* _11-11-2024_ - [Lesson 28 - `useEffect` Hook](#lesson-28)
+
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -356,7 +359,7 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 
 ## <a name="lesson-26">Lesson 26 - State and React Hooks</a>
 
-* "_Componente need to "remember" things_"
+* "_Components need to "remember" things_"
 * **State** `=>` "_A Component's Memory_"
 * How to manage **State** in **Functional Components**?
   - Global State?? **AVOID** **mutable** global state  
@@ -386,4 +389,45 @@ function Counter({}) {
 * State is **ISOLATED** and **PRIVATE** 
 * **If you render the same component twice, each copy will have completely isolated state!**
 * State is **fully private** to the component declaring it.
+
+## <a name="lesson-27">Lesson 27 - Effects</a>
+
+* State management reviews;
+* Example: implementation of a `TextFieldValidator` Component.
+***
+* REMEMBER: **React Components** as _pure_ functions: 
+  * **Idempotent** – the same result for the same inputs
+  * **Does not mutate** non-local values:
+  * **No** side effects
+* **DON'T DO THIS**: Example of a recursive loop caused by **improper use of side effects**:
+```js
+function FetchAndShow({uri}: {uri: string}) {
+    const [respBody, setRespBody] = React.useState("")
+    fetch(uri) /* DON'T DO THIS!!!! */
+        .then(resp => resp.text())
+        .then(body => setRespBody(body) /* Runs after rendering is complete */ )
+    return (...)
+}
+```
+* **Infinite recursion**: _render_ `->` `FetchAndShow()` `->` `fetch` `->` _render_
+  completion  -> `fetch` completion `->` `setRespBody` `->` _render_ `->`
+  `FetchAndShow()` `->` `fetch` `->` _render_ completion  -> `fetch` completion
+  `->` `setRespBody` `->` _render_ `->` **...**
+
+## <a name="lesson-28">Lesson 28 - `useEffect` Hook</a>
+
+* **Effects** - Run after render.
+* `useEffect(callback, [dependency, ...])` - **schedule an effect**
+* **effect dependencies**:
+  * array of values;
+  * if present, effect will only activate if the values in the list change.
+* `useEffect(() => { ... return Cleanup Function },  [dependency, ...])`
+* **Cleanup Function**
+  * called if a component is Unmounted.
+  * called each time before the Effect runs again.
+* Some operations, such as fetch, cannot be easily canceled: 
+  * In that case, we may choose to cancel subsequent UI updates.
+* Example: implementation of a `StopWatch` Component.
+***
+* [Exercise React hooks](exercise-react)
 
