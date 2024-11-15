@@ -27,7 +27,7 @@
 * _08-11-2024_ - [Lesson 26 - State and React Hooks](#lesson-26)
 * _11-11-2024_ - [Lesson 27 - Effects](#lesson-27)
 * _11-11-2024_ - [Lesson 28 - `useEffect` Hook](#lesson-28)
-
+* _15-11-2024_ - [Lesson 29 - `useReducer` Hook](#lesson-29)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -430,4 +430,18 @@ function FetchAndShow({uri}: {uri: string}) {
 * Example: implementation of a `StopWatch` Component.
 ***
 * [Exercise React hooks](exercise-react)
+
+## <a name="lesson-29">Lesson 29 - `useReducer` Hook</a>
+
+* `WeakChecker`: React component to check for security leaks, such as length, use of numbers, special characters, avoidance of common weak passwords, etc.
+  * version 1: synchronous validation.
+  * version 2: asynchronous validation through an external service.
+* Validate password only after user stops typing `=>` use `setTimeout`
+* !!! **RACE** condition between last validation error and current input value.
+* **reduce:** `function reduce(State, Action): State`
+* `const [state, dispatch]: useReducer(reduce, { <Initial State> })`
+* React Component `=>` `dispatch(<instance of Action>)`
+***
+* [Exercise React hooks](exercise-react) - Make a new implementation with `useReducer`
+
 
