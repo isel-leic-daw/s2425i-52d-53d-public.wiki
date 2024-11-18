@@ -8,14 +8,14 @@
 * _23-09-2024_ - [Lesson 07 - Spring Arguments Binding and MessageConverter](#lesson-07)
 * _23-09-2024_ - [Lesson 08 - Lab 1 - Filter, Interceptor and Arguments Resolver](#lesson-08)
 * _27-09-2024_ - [Lesson 09 - Organizing and testing backend software](#lesson-09)
-* _30-09-2024_ - Lesson 10 - Lab 2 - Project
-* _30-09-2024_ - Lesson 11 - Lab 3 - Project
+* _30-09-2024_ - Lesson 10 - Lab 2 - Project - part 1
+* _30-09-2024_ - Lesson 11 - Lab 3 - Project - part 1
 * _04-10-2024_ - [Lesson 12 - HTTP API; RFC 7807 Problem Details; `Either`; `TransactionManager`](#lesson-12)
 * _07-10-2024_ - [Lesson 13 - Lesson 13 - JDBI; `repository-jdbi`; Docker; Parameterized Tests;](#lesson-13)
-* _07-10-2024_ - Lesson 14 - Lab 4 - Project
+* _07-10-2024_ - Lesson 14 - Lab 4 - Project - part 1
 * _11-10-2024_ - [Lesson 15 - Environment Configuration, Setup and Teardown; CI;](#lesson-15)
 * _14-10-2024_ - [Lesson 16 - SignUp; Login; Authentication Tokens;](#lesson-16)
-* _14-10-2024_ - Lesson 17 - Lab 5 - Project
+* _14-10-2024_ - Lesson 17 - Lab 5 - Project - part 1
 * _18-10-2024_ - [Lesson 18 - Server-sent events (SSE)](#lesson-18)
 * _21-10-2024_ - Lesson 19 - Project Phase 1 - presentations
 * _21-10-2024_ - Lesson 20 - Project Phase 1 - presentations
@@ -28,6 +28,8 @@
 * _11-11-2024_ - [Lesson 27 - Effects](#lesson-27)
 * _11-11-2024_ - [Lesson 28 - `useEffect` Hook](#lesson-28)
 * _15-11-2024_ - [Lesson 29 - `useReducer` Hook](#lesson-29)
+* _18-11-2024_ - [Lesson 30 - Client-side routing](#lesson-30)
+* _18-11-2024_ - Lesson 31 - Lab 6 - Project - part 2
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -444,4 +446,15 @@ function FetchAndShow({uri}: {uri: string}) {
 ***
 * [Exercise React hooks](exercise-react) - Make a new implementation with `useReducer`
 
+## <a name="lesson-30">Lesson 30 - Client-side routing</a>
+
+* server-side routing `<versus>` client-side routing
+* The concept of client-side routing.
+* The browser `history` API for changing the navigation history.
+* Introduction to the the React Router library.
+* Redirection between routes.
+* `<Outlet>` - in parent route elements to render their child route elements.
+***
+* [The browser’s history API](https://developer.mozilla.org/en-US/docs/Web/API/History)
+* [React Router](https://reactrouter.com/en/main/start/overview)
 
