@@ -451,7 +451,7 @@ function FetchAndShow({uri}: {uri: string}) {
 * server-side routing `<versus>` client-side routing
 * The concept of client-side routing.
 * The browser `history` API for changing the navigation history.
-* Introduction to the the React Router library.
+* Introduction to the React Router library.
 * Redirection between routes.
 * `<Outlet>` - in parent route elements to render their child route elements.
 ***
