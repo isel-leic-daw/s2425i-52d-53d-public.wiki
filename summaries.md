@@ -30,6 +30,8 @@
 * _15-11-2024_ - [Lesson 29 - `useReducer` Hook](#lesson-29)
 * _18-11-2024_ - [Lesson 30 - Client-side routing](#lesson-30)
 * _18-11-2024_ - Lesson 31 - Lab 6 - Project - part 2
+* _22-11-2024_ - [Lesson 32 - Deep Linking; CORS; Authentication; React Context Intro;](#lesson-32)
+
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -458,3 +460,30 @@ function FetchAndShow({uri}: {uri: string}) {
 * [The browser’s history API](https://developer.mozilla.org/en-US/docs/Web/API/History)
 * [React Router](https://reactrouter.com/en/main/start/overview)
 
+## <a name="lesson-32">Lesson 32 - Deep Linking; CORS; Authentication; React Context Intro;</a>
+
+* **Deep Linking**
+* Webpack `devServer.historyApiFallback` - using the HTML5 History API, the `index.html` page will likely have to be served in place of any 404 responses
+***
+* **Origin*:  combination of a _scheme_ (e.g. HTTP or HTTPS), a _hostname_, and a _port_.
+* **CORS** - [cross origin resource sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
+* A server returning `Access-Control-Allow-Origin: *` means that the resource can be accessed by any ORIGIN.
+* Using the webpack-dev-server to proxy requests to the HTTP API, as a way to avoid cross-origin requests.
+***
+* Using **Cookies** for storing and transporting authentication tokens.
+* Comparison between **Cookie** usage and the `Authorization` header with explicit storage.
+* `Set-Cookie` attributes:
+  * The `httpOnly` attribute and the protection against XSS attacks.
+  * The `SameSite` attribute and the protection against CSRF attacks.
+  * The `secure` attribute.
+***
+* The **_context_** concept in React.
+* React Context API:
+  - **Definition**:  
+    - `createContext<T>(): Context<T>`: Creates a new context object for the type `T`.  
+    - `Context<T>.Provider`: A React component used to provide the context value to its **descendants**.
+  - **Provider**:  
+    - Supplies a value to its **descendants** via the `Context<T>.Provider` component, e.g. used in JSX.  
+  - **Consumers**:  
+    - Components that are **descendants** of the `Provider` and access the context value.  
+    - Use the `useContext(Context<T>): T` hook to consume the provided context value.  
