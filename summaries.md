@@ -465,7 +465,7 @@ function FetchAndShow({uri}: {uri: string}) {
 * **Deep Linking**
 * Webpack `devServer.historyApiFallback` - using the HTML5 History API, the `index.html` page will likely have to be served in place of any 404 responses
 ***
-* **Origin*:  combination of a _scheme_ (e.g. HTTP or HTTPS), a _hostname_, and a _port_.
+* **Origin**:  combination of a _scheme_ (e.g. HTTP or HTTPS), a _hostname_, and a _port_.
 * **CORS** - [cross origin resource sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
 * A server returning `Access-Control-Allow-Origin: *` means that the resource can be accessed by any ORIGIN.
 * Using the webpack-dev-server to proxy requests to the HTTP API, as a way to avoid cross-origin requests.
@@ -487,3 +487,6 @@ function FetchAndShow({uri}: {uri: string}) {
   - **Consumers**:  
     - Components that are **descendants** of the `Provider` and access the context value.  
     - Use the `useContext(Context<T>): T` hook to consume the provided context value.  
+***
+* [Exercise React hooks 2](exercise-react-simple)
+
