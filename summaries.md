@@ -480,8 +480,9 @@ function FetchAndShow({uri}: {uri: string}) {
 * The **_context_** concept in React.
 * React Context API:
   - **Definition**:  
-    - `createContext<T>(): Context<T>`: Creates a new context object for the type `T`.  
-    - `Context<T>.Provider`: A React component used to provide the context value to its **descendants**.
+    1. Define the type of context `T`
+    1. `createContext<T>(): Context<T>`: Creates a new context object for the type `T`.  
+    1. `Context<T>.Provider`: A React component used to provide the context value to its **descendants**.
   - **Provider**:  
     - Supplies a value to its **descendants** via the `Context<T>.Provider` component, e.g. used in JSX.  
   - **Consumers**:  
