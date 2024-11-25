@@ -31,7 +31,8 @@
 * _18-11-2024_ - [Lesson 30 - Client-side routing](#lesson-30)
 * _18-11-2024_ - Lesson 31 - Lab 6 - Project - part 2
 * _22-11-2024_ - [Lesson 32 - Deep Linking; CORS; Authentication; React Context Intro;](#lesson-32)
-
+* _25-11-2024_ - [Lesson 33 - React Context; Authentication; Form handling ans state machine;](#lesson-33)
+* _18-11-2024_ - Lesson 33 - Lab 7 - Project - part 2
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -490,4 +491,25 @@ function FetchAndShow({uri}: {uri: string}) {
     - Use the `useContext(Context<T>): T` hook to consume the provided context value.  
 ***
 * [Exercise React hooks 2](exercise-react-simple)
+
+
+## <a name="lesson-33">Lesson 33 - React Context; Authentication; Form handling ans state machine</a>
+
+* React Context API
+* Example: `ThemeContextType`, `ThemeContext`, `ThemeProvider`, `ThemeSwitcher`
+* Example for Authentication: `AuthContextType`, `AuthContext`, `AuthProvider`
+* Example of Authentication consumers:
+  * `Home` - displays logged user profile
+  * `Login` - updates logged user via `setUser` of the `AuthContext`
+  * `AuthRequire` - wraps Components requiring authentication and redirects to `Login`
+* React Router DOM:
+  * `Navigate` component
+  * `Location` - contains information about the URL path, as well as possibly some arbitrary state and a key.
+***
+* Login form
+* Distinguish between SSR redirect and CSR redirect.
+* Form state machine: `editing`, `submitting`, `redirect`
+* Form actions: `edit`, `submit`, `success`, `error`
+
+<img height="150" src="form-state-machine.png">
 
