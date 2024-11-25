@@ -32,7 +32,7 @@
 * _18-11-2024_ - Lesson 31 - Lab 6 - Project - part 2
 * _22-11-2024_ - [Lesson 32 - Deep Linking; CORS; Authentication; React Context Intro;](#lesson-32)
 * _25-11-2024_ - [Lesson 33 - React Context; Authentication; Form handling ans state machine;](#lesson-33)
-* _18-11-2024_ - Lesson 33 - Lab 7 - Project - part 2
+* _18-11-2024_ - Lesson 34 - Lab 7 - Project - part 2
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
