@@ -31,7 +31,7 @@
 * _18-11-2024_ - [Lesson 30 - Client-side routing](#lesson-30)
 * _18-11-2024_ - Lesson 31 - Lab 6 - Project - part 2
 * _22-11-2024_ - [Lesson 32 - Deep Linking; CORS; Authentication; React Context Intro;](#lesson-32)
-* _25-11-2024_ - [Lesson 33 - React Context; Authentication; Form handling ans state machine;](#lesson-33)
+* _25-11-2024_ - [Lesson 33 - React Context; Authentication; Form handling and state machine;](#lesson-33)
 * _18-11-2024_ - Lesson 34 - Lab 7 - Project - part 2
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
@@ -493,7 +493,7 @@ function FetchAndShow({uri}: {uri: string}) {
 * [Exercise React hooks 2](exercise-react-simple)
 
 
-## <a name="lesson-33">Lesson 33 - React Context; Authentication; Form handling ans state machine</a>
+## <a name="lesson-33">Lesson 33 - React Context; Authentication; Form handling and state machine</a>
 
 * React Context API
 * Example: `ThemeContextType`, `ThemeContext`, `ThemeProvider`, `ThemeSwitcher`
