@@ -17,8 +17,8 @@
 * _14-10-2024_ - [Lesson 16 - SignUp; Login; Authentication Tokens;](#lesson-16)
 * _14-10-2024_ - Lesson 17 - Lab 5 - Project - part 1
 * _18-10-2024_ - [Lesson 18 - Server-sent events (SSE)](#lesson-18)
-* _21-10-2024_ - Lesson 19 - Project Phase 1 - presentations
-* _21-10-2024_ - Lesson 20 - Project Phase 1 - presentations
+* _21-10-2024_ - Lesson 19 - Project **Phase 1** - presentations
+* _21-10-2024_ - Lesson 20 - Project **Phase 1** - presentations
 * _25-10-2024_ - [Lesson 21 - TypeScript Introduction](#lesson-21)
 * _28-10-2024_ - [Lesson 22 - Browser as JS host](#lesson-22)
 * _28-10-2024_ - [Lesson 23 - Modules: CommonJs vs ESM; Bundler e.g. WebPack](#lesson-23)
@@ -34,6 +34,11 @@
 * _25-11-2024_ - [Lesson 33 - React Context; Authentication; Form handling and state machine;](#lesson-33)
 * _18-11-2024_ - Lesson 34 - Lab 7 - Project - part 2
 * _29-11-2024_ - [Lesson 35 - Automatic Browser Testing; Lab 8 - Project - part 2](#lesson-35)
+* _02-12-2024_ - Lesson 36 - Lab 9 (zoom) - Project - part 2
+* _02-12-2024_ - Lesson 37 - Lab 10 (zoom) - Project - part 2
+* _09-12-2024_ - Lesson 38 - Project **Phase 2** - presentations
+* _09-12-2024_ - Lesson 39 - Project **Phase 2** - presentations
+* _13-12-2024_ - [Lesson 40 - Deployment and Load Balancing](#lesson-40)
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
 
@@ -533,3 +538,22 @@ webServer: {
   reuseExistingServer: !process.env.CI,
 }
 ```
+
+## <a name="lesson-40">Lesson 40 - Deployment and Load Balancing</a>
+
+* `assemble` - **builds a _fat_ or _Uber_ JAR** containing the application classes and all dependency JARs.
+* `./gradlew :lesson15-host:assemble` `--->` `lesson15-host-0.1.0-SNAPSHOT.jar` (_fat_ or _Uber_ JAR):
+  * `META-INF` - Contains metadata, including the `MANIFEST.MF` with metadata such as the main class and classpath.
+  * `BOOT-INF/lib` - all the external dependencies (JAR files), e.g. `jackson-annotations-2.17.2.jar`, `lesson09-agendify-domain-0.1.0.jar`, etc
+  * `BOOT-INF/classes` - your application's compiled classes, e.g. `AppAgendify.class`, `Environment.class`, etc
+  * `org/springframework/boot/loader/` - classes responsible for loading the Spring Boot application from the Uber JAR.
+* Build JVM Image with agendify Spring MVC web application:
+  1. `assemble` - builds the Uber Jar
+  2. `extractUberJar` - extract classes and JARs from the Uber JAR into `build/dependency` folder
+  3. Uses the `openjdk:21` image as the base and copies the extracted contents from `build/dependency` to the container's `/app` directory.
+***
+* Load balancing
+* Improving performance via horizontal scaling.
+* High availability by using multiple nodes.
+* Balancing policies, such as "round-robin".
+* Retry policies.
